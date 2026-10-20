@@ -8,10 +8,10 @@ Corey Bassett (owner) and Sergia (GitHub: Kohoku26), who helps with the website 
 ## Structure
 | Page | File |
 |---|---|
-| Home | `index.html` |
-| About | `about/index.html` |
-| Portfolio | `portfolio/index.html` |
-| Contact / estimate form | `contact/index.html` |
+| Home | `site/index.html` |
+| About | `site/about/index.html` |
+| Portfolio | `site/portfolio/index.html` |
+| Contact / estimate form | `site/contact/index.html` |
 
 Styles are inline in each page (`.fw-page` CSS variables: navy #24333F, white #FAF8F4, copper #B5651D, charcoal #33312C; fonts Lora + Mulish).
 
@@ -20,10 +20,10 @@ Styles are inline in each page (`.fw-page` CSS variables: navy #24333F, white #F
 - Name is **Finewright Builders** only, with CSLB #1155587 in the footer on every page. Never use the old names (Craftsman Builders, Wine Country Handyman, Sonoma County Craftsmen).
 - No prices, hourly rates, or painting services on the site. Never invent testimonials.
 - **Contact form:** keep `data-netlify='true'` and the hidden `form-name` input, or submissions stop arriving.
-- Images: prefer saving photos in `images/` with descriptive names (`redwood-deck-windsor-ca.jpg`) and good alt text. Several images are still hotlinked from postimg.cc and an old Squarespace account; migrate them here when you touch those pages.
+- Images: prefer saving photos in `site/images/` with descriptive names (`redwood-deck-windsor-ca.jpg`) and good alt text. Several images are still hotlinked from postimg.cc and an old Squarespace account; migrate them here when you touch those pages.
 
 ## Workflow
 1. Make the change.
-2. Preview locally (`python3 -m http.server 8000`, then open localhost:8000).
+2. Preview locally (`cd site && python3 -m http.server 8000`, then open localhost:8000).
 3. Commit with a clear message and push to `main`. Netlify deploys in about a minute.
 4. Check the live site.
