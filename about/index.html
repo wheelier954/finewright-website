@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | Finewright Builders</title>
+<meta name="description" content="Finewright Builders is built around one standard: the eye that catches what needs catching, on every Sonoma County job.">
+<!-- Finewright Builders — About. Deployed as a static site on Netlify. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .fw-page {
+    --fw-navy: #24333F;
+    --fw-white: #FAF8F4;
+    --fw-copper: #B5651D;
+    --fw-charcoal: #33312C;
+    background: var(--fw-white);
+    color: var(--fw-charcoal);
+    font-family: 'Mulish', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .fw-page *, .fw-page *::before, .fw-page *::after { box-sizing: border-box; }
+  .fw-page img { max-width: 100%; display: block; }
+  .fw-page h1, .fw-page h2, .fw-page h3 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: var(--fw-navy);
+    line-height: 1.15;
+    margin: 0 0 0.5em 0;
+  }
+  .fw-page p { margin: 0 0 1em 0; }
+  .fw-page a { color: var(--fw-copper); text-decoration: none; }
+  .fw-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  /* ---------- Buttons ---------- */
+  .fw-btn {
+    display: inline-block;
+    font-family: 'Mulish', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    border-radius: 2px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  .fw-btn.fw-btn-primary { background: var(--fw-copper); color: var(--fw-white); }
+  .fw-btn.fw-btn-primary:hover { background: #9d5518; color: var(--fw-white); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(181,101,29,0.32); }
+  .fw-btn.fw-btn-outline {
+    background: transparent;
+    color: var(--fw-navy);
+    border: 1.5px solid var(--fw-navy);
+  }
+  .fw-btn.fw-btn-outline:hover { background: var(--fw-navy); color: var(--fw-white); transform: translateY(-2px); }
+  /* ---------- Logo lockup ---------- */
+  .fw-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .fw-logo-text { display: flex; flex-direction: column; align-items: center; }
+  .fw-logo-name {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    font-size: 21px;
+    color: var(--fw-white);
+    text-indent: 0.22em;
+  }
+  .fw-logo-sub {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    letter-spacing: 0.45em;
+    font-size: 10.5px;
+    margin-top: 3px;
+    color: var(--fw-white);
+    text-indent: 0.45em;
+  }
+  .fw-logo-mark { flex-shrink: 0; }
+  .fw-logo-img { height: 92px; width: auto; display: block; }
+  .fw-footer-logo-img { height: 150px; width: auto; display: block; margin: 0 auto 22px auto; }
+  .fw-logo--stacked { flex-direction: column; gap: 14px; }
+  .fw-logo-tag {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--fw-copper);
+    margin-top: 10px;
+    text-indent: 0.28em;
+  }
+  /* ---------- Page header ---------- */
+  .fw-pagehead { padding: clamp(64px, 9vw, 100px) 0 20px 0; text-align: center; }
+  .fw-eyebrow {
+    font-family: 'Mulish', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fw-copper);
+    margin-bottom: 14px;
+  }
+  .fw-pagehead h1 { font-size: clamp(30px, 4.4vw, 48px); max-width: 20ch; margin-left: auto; margin-right: auto; }
+  .fw-pagehead p { max-width: 60ch; margin: 0 auto; font-size: 17.5px; color: rgba(51,49,44,0.85); }
+  /* ---------- Section scaffolding ---------- */
+  .fw-section { padding: clamp(48px, 7vw, 88px) 0; }
+  /* ---------- About story ---------- */
+  .fw-story-quote-wrap { display: flex; justify-content: center; width: 100%; }
+  .fw-story-quote-wrap .fw-story-quote-hero {
+    font-family: 'Lora', serif;
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.45;
+    color: var(--fw-navy);
+    max-width: 900px;
+    margin: 0 0 clamp(40px, 6vw, 64px) 0;
+    text-align: center;
+  }
+  .fw-story-copy { max-width: 700px; margin: 0 auto; overflow: hidden; }
+  .fw-story-photo-inset {
+    float: left;
+    width: 260px;
+    max-width: 42%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin: 4px 28px 20px 0;
+    border-bottom: 3px solid var(--fw-copper);
+  }
+  @media (max-width: 560px) {
+    .fw-story-photo-inset { float: none; width: 100%; max-width: 320px; margin: 0 auto 24px auto; }
+  }
+  /* ---------- Trust strip ---------- */
+  .fw-trust { background: #f1ede6; padding: 48px 0; }
+  .fw-trust .fw-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    text-align: center;
+  }
+  .fw-trust h3 { font-size: 17px; margin-bottom: 4px; }
+  .fw-trust p { font-size: 14.5px; margin: 0; color: rgba(51,49,44,0.8); }
+  /* ---------- Final CTA ---------- */
+  .fw-cta {
+    background: linear-gradient(rgba(36,51,63,0.68), rgba(36,51,63,0.82)),
+                url('https://images.squarespace-cdn.com/content/v1/5e705e5f2b78ff0611cb81ea/13bbd550-4618-48d2-a710-7fa84b344bbe/IMG_3262.jpg?format=1500w');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+  }
+  .fw-cta h2 { color: var(--fw-white); font-size: clamp(28px, 4vw, 42px); margin-left: auto; margin-right: auto; }
+  .fw-cta p { color: rgba(250,248,244,0.9); max-width: 54ch; margin: 0 auto 2em auto; }
+  .fw-hero-text-link { color: rgba(250,248,244,0.7); font-size: 14px; margin: 18px 0 0 0; }
+  .fw-hero-text-link a { color: var(--fw-white); text-decoration: underline; text-underline-offset: 2px; }
+  /* ---------- Footer ---------- */
+  .fw-footer { background: #1a252e; padding: 56px 0 40px 0; text-align: center; }
+  .fw-footer p { color: rgba(250,248,244,0.65); font-size: 14px; margin: 6px 0 0 0; }
+  .fw-footer .fw-logo { margin-bottom: 22px; }
+  .fw-footer a { color: rgba(250,248,244,0.85); }
+  .fw-footer a:hover { color: var(--fw-copper); }
+  .fw-footer-license { letter-spacing: 0.08em; text-transform: uppercase; font-size: 12.5px !important; margin-top: 18px !important; }
+  /* ---------- Nav ---------- */
+  .fw-nav { background: var(--fw-navy); padding: 10px 0; }
+  .fw-nav .fw-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .fw-nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .fw-nav-links a { color: var(--fw-white); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fw-nav-links a:hover { color: var(--fw-copper); }
+  .fw-nav .fw-btn { padding: 11px 20px; font-size: 13px; }
+  @media (max-width: 640px) {
+    .fw-nav .fw-wrap { justify-content: center; }
+  }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825446661780556');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825446661780556&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code --></head>
+<body>
+<div class="fw-page">
+  <!-- ================= NAV ================= -->
+  <nav class="fw-nav">
+    <div class="fw-wrap">
+      <a class="fw-logo" href="/" aria-label="Finewright Builders home">
+        <img class="fw-logo-img" src="https://i.postimg.cc/CMqXpzCQ/Finewright-Logo-Dark-Background.png" alt="Finewright Builders">
+      </a>
+      <div class="fw-nav-links">
+        <a href="/#fw-services">Services</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/#fw-process">Process</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="fw-btn fw-btn-primary" href="tel:+17073379376">Call (707) 337-9376</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ================= PAGE HEADER ================= -->
+  <header class="fw-pagehead">
+    <div class="fw-wrap">
+      <div class="fw-eyebrow">About Finewright Builders</div>
+      <h1>Built Right. Passed Down.</h1>
+    </div>
+  </header>
+  <!-- ================= STORY ================= -->
+  <section class="fw-section fw-story">
+    <div class="fw-wrap">
+      <div class="fw-story-quote-wrap">
+        <p class="fw-story-quote-hero">"I learned this trade as a teenager, following my three uncles around job sites. Thirty years later, I still can't walk into a room without noticing the line that's a little off or the corner somebody rushed. My wife says I can't turn it off."</p>
+      </div>
+      <div class="fw-story-copy">
+        <!-- PHOTO: Corey at work, same image as homepage About teaser -->
+        <img class="fw-story-photo-inset" src="https://i.postimg.cc/1X6BqVRj/Corey-Hoodie-Working.png" alt="Corey at work on a Sonoma County job site, Finewright Builders">
+        <p>That attention to detail was learned early and sharpened over decades of working in the trades. Long before Corey started Finewright Builders, he learned what separates work that simply gets finished from work that's built to last.</p>
+        <p>Finewright was built around that difference.</p>
+        <p>Today, that standard extends beyond Corey. It's something we teach, expect, and pass down to every person on our crew. Because whether we're building a custom shelf or an entire outdoor living space, the details matter. A rushed corner is still a rushed corner.</p>
+        <p>But Finewright is about more than craftsmanship.</p>
+        <p>Corey learned this trade because someone took the time to teach him. His uncles gave him a skill, a livelihood, and a standard he could carry with him for the rest of his life. We want to do the same for the next generation of craftspeople&mdash;while building a company where good people can do work they're proud of and build good lives for their own families.</p>
+        <p>We won't always be the lowest bid.</p>
+        <p>We're comfortable with that.</p>
+        <p>Because when you hire Finewright Builders, you're paying for thoughtful work, careful hands, and a crew that believes doing it right the first time still matters.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= TRUST STRIP ================= -->
+  <section class="fw-trust">
+    <div class="fw-wrap">
+      <div>
+        <h3>Licensed &amp; Insured</h3>
+        <p>CA Class B General Contractor<br>CSLB License #1155587</p>
+      </div>
+      <div>
+        <h3>Sonoma County Local</h3>
+        <p>We live here, build here, and know what wine country weather does to a structure.</p>
+      </div>
+      <div>
+        <h3>Done Right, Once</h3>
+        <p>We build so nothing has to be torn out later. Shortcuts today are someone's problem tomorrow.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FINAL CTA ================= -->
+  <section class="fw-section fw-cta">
+    <div class="fw-wrap">
+      <h2>Tell us what you're picturing.</h2>
+      <p>We'll come walk the space with you before we talk numbers. It gives you a chance to see how we think about a job, and it costs you nothing but the conversation.</p>
+      <a class="fw-btn fw-btn-primary" href="tel:+17073379376">Call (707) 337-9376</a>
+      <p class="fw-hero-text-link">Prefer to text? <a href="sms:+17073379376">Text us</a> at (707) 337-9376.</p>
+    </div>
+  </section>
+  <!-- ================= FOOTER ================= -->
+  <footer class="fw-footer">
+    <div class="fw-wrap">
+      <img class="fw-footer-logo-img" src="https://i.postimg.cc/G3yVnHPZ/Finewright-logo-top-with-text-dark-background.png" alt="Finewright Builders — Custom Carpentry & Outdoor Living">
+      <p>Sonoma County, California</p>
+      <p><a href="tel:+17073379376">(707) 337-9376</a> · <a href="sms:+17073379376">Text Us</a></p>
+      <p class="fw-footer-license">Finewright Builders · CSLB License #1155587</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | Finewright Builders</title>
+<meta name="description" content="Call, text, or send project details to Finewright Builders, Sonoma County’s custom carpentry and outdoor living contractor.">
+<!-- ============================================================
+     FINEWRIGHT BUILDERS — CONTACT PAGE (Squarespace Code Block)
+     Paste this entire file into ONE Squarespace code block on the
+     /contact page. Uses the same .fw-page design system as Home.
+     BEFORE PUBLISHING:
+     1. This code block does NOT include a working form (custom code
+        can't send email on its own). In the Squarespace page editor,
+        add a native FORM BLOCK as its own section directly below this
+        code block on the page. Set its "Send To" / storage notification
+        email to your business inbox under the block's Storage settings —
+        submissions land in your email without your address ever
+        appearing on the page.
+        Suggested fields: Name, Phone, Email, Service (dropdown:
+        Gazebos & Pergolas, Decks, Doors & Windows, Cabinet Refacing,
+        Fence & Gate Repair, Other), Project details (long text),
+        Photos (optional file upload).
+     ============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .fw-page {
+    --fw-navy: #24333F;
+    --fw-white: #FAF8F4;
+    --fw-copper: #B5651D;
+    --fw-charcoal: #33312C;
+    background: var(--fw-white);
+    color: var(--fw-charcoal);
+    font-family: 'Mulish', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .fw-page *, .fw-page *::before, .fw-page *::after { box-sizing: border-box; }
+  .fw-page img { max-width: 100%; display: block; }
+  .fw-page h1, .fw-page h2, .fw-page h3 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: var(--fw-navy);
+    line-height: 1.15;
+    margin: 0 0 0.5em 0;
+  }
+  .fw-page p { margin: 0 0 1em 0; }
+  .fw-page a { color: var(--fw-copper); text-decoration: none; }
+  .fw-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  /* ---------- Buttons ---------- */
+  .fw-btn {
+    display: inline-block;
+    font-family: 'Mulish', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    border-radius: 2px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  .fw-btn.fw-btn-primary { background: var(--fw-copper); color: var(--fw-white); }
+  .fw-btn.fw-btn-primary:hover { background: #9d5518; color: var(--fw-white); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(181,101,29,0.32); }
+  /* ---------- Logo lockup ---------- */
+  .fw-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .fw-logo-text { display: flex; flex-direction: column; align-items: center; }
+  .fw-logo-name {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    font-size: 21px;
+    color: var(--fw-white);
+    text-indent: 0.22em;
+  }
+  .fw-logo-sub {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    letter-spacing: 0.45em;
+    font-size: 10.5px;
+    margin-top: 3px;
+    color: var(--fw-white);
+    text-indent: 0.45em;
+  }
+  .fw-logo-mark { flex-shrink: 0; }
+  .fw-logo-img { height: 92px; width: auto; display: block; }
+  .fw-footer-logo-img { height: 150px; width: auto; display: block; margin: 0 auto 22px auto; }
+  .fw-logo--stacked { flex-direction: column; gap: 14px; }
+  .fw-logo-tag {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--fw-copper);
+    margin-top: 10px;
+    text-indent: 0.28em;
+  }
+  /* ---------- Page header ---------- */
+  .fw-pagehead { padding: clamp(64px, 9vw, 100px) 0 20px 0; text-align: center; }
+  .fw-eyebrow {
+    font-family: 'Mulish', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fw-copper);
+    margin-bottom: 14px;
+  }
+  .fw-pagehead h1 { font-size: clamp(30px, 4.4vw, 48px); max-width: 20ch; margin-left: auto; margin-right: auto; }
+  .fw-pagehead p { max-width: 60ch; margin: 0 auto; font-size: 17.5px; color: rgba(51,49,44,0.85); }
+  /* ---------- Section scaffolding ---------- */
+  .fw-section { padding: clamp(48px, 7vw, 88px) 0; }
+  /* ---------- Contact methods ---------- */
+  .fw-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 26px;
+    margin-bottom: 8px;
+  }
+  .fw-contact-card {
+    border: 1px solid rgba(36,51,63,0.15);
+    border-top: 3px solid var(--fw-navy);
+    padding: 30px 28px;
+    text-align: center;
+  }
+  .fw-contact-card h3 { font-size: 19px; margin-bottom: 8px; }
+  .fw-contact-card p { font-size: 15.5px; color: rgba(51,49,44,0.85); margin-bottom: 16px; }
+  .fw-contact-card a.fw-contact-link { font-size: 17px; font-weight: 700; }
+  /* ---------- Contact form ---------- */
+  .fw-form { max-width: 640px; margin: 48px auto 0 auto; }
+  .fw-form-honeypot { position: absolute; left: -9999px; top: -9999px; }
+  .fw-form-row { margin-bottom: 22px; }
+  .fw-form-row label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fw-navy);
+    margin-bottom: 8px;
+  }
+  .fw-form-row input,
+  .fw-form-row select,
+  .fw-form-row textarea {
+    width: 100%;
+    font-family: 'Mulish', sans-serif;
+    font-size: 16px;
+    color: var(--fw-charcoal);
+    background: var(--fw-white);
+    border: 1.5px solid rgba(36,51,63,0.3);
+    border-radius: 2px;
+    padding: 12px 14px;
+  }
+  .fw-form-row input:focus,
+  .fw-form-row select:focus,
+  .fw-form-row textarea:focus {
+    outline: none;
+    border-color: var(--fw-copper);
+  }
+  .fw-form-row textarea { resize: vertical; }
+  .fw-form button[type="submit"] { border: none; }
+  /* ---------- Service area / trust ---------- */
+  .fw-trust { background: #f1ede6; padding: 48px 0; }
+  .fw-trust .fw-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    text-align: center;
+  }
+  .fw-trust h3 { font-size: 17px; margin-bottom: 4px; }
+  .fw-trust p { font-size: 14.5px; margin: 0; color: rgba(51,49,44,0.8); }
+  /* ---------- Footer ---------- */
+  .fw-footer { background: #1a252e; padding: 56px 0 40px 0; text-align: center; }
+  .fw-footer p { color: rgba(250,248,244,0.65); font-size: 14px; margin: 6px 0 0 0; }
+  .fw-footer .fw-logo { margin-bottom: 22px; }
+  .fw-footer a { color: rgba(250,248,244,0.85); }
+  .fw-footer a:hover { color: var(--fw-copper); }
+  .fw-footer-license { letter-spacing: 0.08em; text-transform: uppercase; font-size: 12.5px !important; margin-top: 18px !important; }
+  /* ---------- Nav ---------- */
+  .fw-nav { background: var(--fw-navy); padding: 10px 0; }
+  .fw-nav .fw-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .fw-nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .fw-nav-links a { color: var(--fw-white); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fw-nav-links a:hover { color: var(--fw-copper); }
+  .fw-nav .fw-btn { padding: 11px 20px; font-size: 13px; }
+  @media (max-width: 640px) {
+    .fw-nav .fw-wrap { justify-content: center; }
+  }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825446661780556');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825446661780556&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code --></head>
+<body>
+<div class="fw-page">
+  <!-- ================= NAV ================= -->
+  <nav class="fw-nav">
+    <div class="fw-wrap">
+      <a class="fw-logo" href="/" aria-label="Finewright Builders home">
+        <img class="fw-logo-img" src="https://i.postimg.cc/CMqXpzCQ/Finewright-Logo-Dark-Background.png" alt="Finewright Builders">
+      </a>
+      <div class="fw-nav-links">
+        <a href="/#fw-services">Services</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/#fw-process">Process</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="fw-btn fw-btn-primary" href="tel:+17073379376">Call (707) 337-9376</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ================= PAGE HEADER ================= -->
+  <header class="fw-pagehead">
+    <div class="fw-wrap">
+      <div class="fw-eyebrow">Get In Touch</div>
+      <h1>Tell us what you're picturing.</h1>
+      <p>Serving Sonoma County wine country. Call or text for the fastest response, or send us the details below and we'll get back to you.</p>
+    </div>
+  </header>
+  <!-- ================= CONTACT METHODS ================= -->
+  <section class="fw-section" style="padding-top: 20px;">
+    <div class="fw-wrap">
+      <div class="fw-contact-grid">
+        <div class="fw-contact-card">
+          <h3>Call</h3>
+          <p>Fastest way to reach us. We'll talk through your project and get a walkthrough on the calendar.</p>
+          <a class="fw-contact-link" href="tel:+17073379376">(707) 337-9376</a>
+        </div>
+        <div class="fw-contact-card">
+          <h3>Text</h3>
+          <p>Prefer texting? Send us a message and we'll get back to you.</p>
+          <a class="fw-contact-link" href="sms:+17073379376">(707) 337-9376</a>
+        </div>
+        <div class="fw-contact-card">
+          <h3>Send Details</h3>
+          <p>Not ready to call? Fill out the form below with your project details and we'll follow up.</p>
+          <a class="fw-contact-link" href="#fw-form">Scroll to Form &darr;</a>
+        </div>
+      </div>
+      <form class='fw-form' enctype='multipart/form-data' id='fw-form' method='POST' name='contact' data-netlify='true' netlify-honeypot='bot-field'>
+        <input type="hidden" name="form-name" value="contact">
+        <p class="fw-form-honeypot"><label>Don't fill this out if you're human: <input name="bot-field"></label></p>
+        <div class="fw-form-row">
+          <label for="fw-name">Name</label>
+          <input type="text" id="fw-name" name="name" required>
+        </div>
+        <div class="fw-form-row">
+          <label for="fw-phone">Phone</label>
+          <input type="tel" id="fw-phone" name="phone" required>
+        </div>
+        <div class="fw-form-row">
+          <label for="fw-email">Email</label>
+          <input type="email" id="fw-email" name="email" required>
+        </div>
+        <div class="fw-form-row">
+          <label for="fw-service">Service</label>
+          <select id="fw-service" name="service">
+            <option value="">Select one</option>
+            <option value="Gazebos & Pergolas">Gazebos &amp; Pergolas</option>
+            <option value="Decks">Decks</option>
+            <option value="Doors & Windows">Doors &amp; Windows</option>
+            <option value="Cabinet Refacing">Cabinet Refacing</option>
+            <option value="Fence & Gate Repair">Fence &amp; Gate Repair</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="fw-form-row">
+          <label for="fw-details">Project Details</label>
+          <textarea id="fw-details" name="details" rows="5" required></textarea>
+        </div>
+        <div class="fw-form-row">
+          <label for="fw-photos">Photos (optional)</label>
+          <input type="file" id="fw-photos" name="photos" accept="image/*" multiple>
+        </div>
+        <button type="submit" class="fw-btn fw-btn-primary">Send Details</button>
+      </form>
+    </div>
+  </section>
+  <!-- ================= SERVICE AREA / TRUST ================= -->
+  <section class="fw-trust">
+    <div class="fw-wrap">
+      <div>
+        <h3>Licensed &amp; Insured</h3>
+        <p>CA Class B General Contractor<br>CSLB License #1155587</p>
+      </div>
+      <div>
+        <h3>Service Area</h3>
+        <p>Sonoma County wine country and surrounding communities.</p>
+      </div>
+      <div>
+        <h3>Response Time</h3>
+        <p>We respond quickly to every call, text, and message.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ================= FOOTER ================= -->
+  <footer class="fw-footer">
+    <div class="fw-wrap">
+      <img class="fw-footer-logo-img" src="https://i.postimg.cc/G3yVnHPZ/Finewright-logo-top-with-text-dark-background.png" alt="Finewright Builders — Custom Carpentry & Outdoor Living">
+      <p>Sonoma County, California</p>
+      <p><a href="tel:+17073379376">(707) 337-9376</a> · <a href="sms:+17073379376">Text Us</a></p>
+      <p class="fw-footer-license">Finewright Builders · CSLB License #1155587</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

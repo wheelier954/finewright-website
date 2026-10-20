@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Work | Finewright Builders</title>
+<meta name="description" content="Real before-and-after project photos from Finewright Builders’ Sonoma County jobs — decks, gazebos, and custom built-ins.">
+<!-- Finewright Builders — Portfolio. Deployed as a static site on Netlify.
+     To add more projects: copy one .fw-ba-card block below and update
+     the images, alt text, title, and story. The grid reflows automatically. -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  .fw-page {
+    --fw-navy: #24333F;
+    --fw-white: #FAF8F4;
+    --fw-copper: #B5651D;
+    --fw-charcoal: #33312C;
+    background: var(--fw-white);
+    color: var(--fw-charcoal);
+    font-family: 'Mulish', sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  .fw-page *, .fw-page *::before, .fw-page *::after { box-sizing: border-box; }
+  .fw-page img { max-width: 100%; display: block; }
+  .fw-page h1, .fw-page h2, .fw-page h3 {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    color: var(--fw-navy);
+    line-height: 1.15;
+    margin: 0 0 0.5em 0;
+  }
+  .fw-page p { margin: 0 0 1em 0; }
+  .fw-page a { color: var(--fw-copper); text-decoration: none; }
+  .fw-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  /* ---------- Buttons ---------- */
+  .fw-btn {
+    display: inline-block;
+    font-family: 'Mulish', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    border-radius: 2px;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+  }
+  .fw-btn.fw-btn-primary { background: var(--fw-copper); color: var(--fw-white); }
+  .fw-btn.fw-btn-primary:hover { background: #9d5518; color: var(--fw-white); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(181,101,29,0.32); }
+  /* ---------- Logo lockup ---------- */
+  .fw-logo { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+  .fw-logo-text { display: flex; flex-direction: column; align-items: center; }
+  .fw-logo-name {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    font-size: 21px;
+    color: var(--fw-white);
+    text-indent: 0.22em;
+  }
+  .fw-logo-sub {
+    font-family: 'Lora', serif;
+    font-weight: 500;
+    letter-spacing: 0.45em;
+    font-size: 10.5px;
+    margin-top: 3px;
+    color: var(--fw-white);
+    text-indent: 0.45em;
+  }
+  .fw-logo-mark { flex-shrink: 0; }
+  .fw-logo-img { height: 92px; width: auto; display: block; }
+  .fw-footer-logo-img { height: 150px; width: auto; display: block; margin: 0 auto 22px auto; }
+  .fw-logo--stacked { flex-direction: column; gap: 14px; }
+  .fw-logo-tag {
+    font-family: 'Mulish', sans-serif;
+    font-weight: 600;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    color: var(--fw-copper);
+    margin-top: 10px;
+    text-indent: 0.28em;
+  }
+  /* ---------- Page header ---------- */
+  .fw-pagehead { padding: clamp(64px, 9vw, 100px) 0 20px 0; text-align: center; }
+  .fw-eyebrow {
+    font-family: 'Mulish', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fw-copper);
+    margin-bottom: 14px;
+  }
+  .fw-pagehead h1 { font-size: clamp(30px, 4.4vw, 48px); max-width: 20ch; margin-left: auto; margin-right: auto; }
+  .fw-pagehead p { max-width: 60ch; margin: 0 auto; font-size: 17.5px; color: rgba(51,49,44,0.85); }
+  /* ---------- Section scaffolding ---------- */
+  .fw-section { padding: clamp(48px, 7vw, 88px) 0; }
+  .fw-wrap--wide { max-width: 1320px; }
+  /* ---------- Portfolio (Before/After) ---------- */
+  .fw-ba-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 56px;
+    margin-top: 12px;
+  }
+  .fw-ba-card { background: var(--fw-white); border: 1px solid rgba(36,51,63,0.1); overflow: hidden; }
+  .fw-ba-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: rgba(36,51,63,0.12); }
+  .fw-ba-photo { position: relative; overflow: hidden; background: #e9e4da; }
+  .fw-ba-photos--landscape .fw-ba-photo { aspect-ratio: 4 / 3; }
+  .fw-ba-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+  .fw-ba-tag {
+    position: absolute; top: 16px; left: 16px;
+    background: var(--fw-navy); color: var(--fw-white);
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 6px 14px;
+  }
+  .fw-ba-tag--after { left: auto; right: 16px; background: var(--fw-copper); }
+  .fw-ba-body { padding: 30px 36px 36px 36px; }
+  .fw-ba-body h3 { font-size: 26px; }
+  .fw-ba-body p { font-size: 16.5px; margin: 0; color: rgba(51,49,44,0.75); font-style: italic; max-width: 74ch; }
+  .fw-ba-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .fw-ba-card:hover { transform: translateY(-6px); box-shadow: 0 16px 30px rgba(36,51,63,0.14); }
+  .fw-ba-card:hover .fw-ba-photo img { transform: scale(1.05); }
+  @media (prefers-reduced-motion: reduce) {
+    .fw-ba-card:hover { transform: none; }
+    .fw-ba-card:hover .fw-ba-photo img { transform: none; }
+  }
+  /* ---------- Final CTA ---------- */
+  .fw-cta {
+    background: linear-gradient(rgba(36,51,63,0.68), rgba(36,51,63,0.82)),
+                url('https://images.squarespace-cdn.com/content/v1/5e705e5f2b78ff0611cb81ea/13bbd550-4618-48d2-a710-7fa84b344bbe/IMG_3262.jpg?format=1500w');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+  }
+  .fw-cta h2 { color: var(--fw-white); font-size: clamp(28px, 4vw, 42px); margin-left: auto; margin-right: auto; }
+  .fw-cta p { color: rgba(250,248,244,0.9); max-width: 54ch; margin: 0 auto 2em auto; }
+  .fw-hero-text-link { color: rgba(250,248,244,0.7); font-size: 14px; margin: 18px 0 0 0; }
+  .fw-hero-text-link a { color: var(--fw-white); text-decoration: underline; text-underline-offset: 2px; }
+  /* ---------- Footer ---------- */
+  .fw-footer { background: #1a252e; padding: 56px 0 40px 0; text-align: center; }
+  .fw-footer p { color: rgba(250,248,244,0.65); font-size: 14px; margin: 6px 0 0 0; }
+  .fw-footer .fw-logo { margin-bottom: 22px; }
+  .fw-footer a { color: rgba(250,248,244,0.85); }
+  .fw-footer a:hover { color: var(--fw-copper); }
+  .fw-footer-license { letter-spacing: 0.08em; text-transform: uppercase; font-size: 12.5px !important; margin-top: 18px !important; }
+  @media (max-width: 640px) {
+    .fw-ba-photos { grid-template-columns: 1fr; }
+    .fw-ba-photos--landscape .fw-ba-photo { aspect-ratio: 4 / 3; }
+  }
+  /* ---------- Nav ---------- */
+  .fw-nav { background: var(--fw-navy); padding: 10px 0; }
+  .fw-nav .fw-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .fw-nav-links { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .fw-nav-links a { color: var(--fw-white); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .fw-nav-links a:hover { color: var(--fw-copper); }
+  .fw-nav .fw-btn { padding: 11px 20px; font-size: 13px; }
+  @media (max-width: 640px) {
+    .fw-nav .fw-wrap { justify-content: center; }
+  }
+</style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1825446661780556');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1825446661780556&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code --></head>
+<body>
+<div class="fw-page">
+  <!-- ================= NAV ================= -->
+  <nav class="fw-nav">
+    <div class="fw-wrap">
+      <a class="fw-logo" href="/" aria-label="Finewright Builders home">
+        <img class="fw-logo-img" src="https://i.postimg.cc/CMqXpzCQ/Finewright-Logo-Dark-Background.png" alt="Finewright Builders">
+      </a>
+      <div class="fw-nav-links">
+        <a href="/#fw-services">Services</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/#fw-process">Process</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a class="fw-btn fw-btn-primary" href="tel:+17073379376">Call (707) 337-9376</a>
+      </div>
+    </div>
+  </nav>
+  <!-- ================= PAGE HEADER ================= -->
+  <header class="fw-pagehead">
+    <div class="fw-wrap">
+      <div class="fw-eyebrow">Our Work</div>
+      <h1>The work does the talking.</h1>
+      <p>Real Sonoma County jobs, from decks to gazebos to built-ins.</p>
+    </div>
+  </header>
+  <!-- ================= PORTFOLIO GRID ================= -->
+  <section class="fw-section">
+    <div class="fw-wrap fw-wrap--wide">
+      <div class="fw-ba-grid">
+        <div class="fw-ba-card">
+          <div class="fw-ba-photos fw-ba-photos--landscape">
+            <div class="fw-ba-photo">
+              <img src="https://images.squarespace-cdn.com/content/v1/5e705e5f2b78ff0611cb81ea/1611956164419-VTDX5U6GONT79S3AUH3A/IMG_5369.JPG?format=1500w" alt="Bay window seating area before construction, framing exposed">
+              <span class="fw-ba-tag">Before</span>
+            </div>
+            <div class="fw-ba-photo">
+              <img src="https://images.squarespace-cdn.com/content/v1/5e705e5f2b78ff0611cb81ea/1611956219043-7MJSZ0R1FSFXEMQBZCRT/IMG_5388.JPG?format=1500w" alt="Finished built-in bay window bench with lift-top storage">
+              <span class="fw-ba-tag fw-ba-tag--after">After</span>
+            </div>
+          </div>
+          <div class="fw-ba-body">
+            <h3>Bay Window</h3>
+            <p>The bay window sat empty behind their dining table, dead space every time the family crowded around for dinner. We turned it into a built-in bench with storage tucked underneath, framed and finished so it reads like it was always part of the room. When Thanksgiving came, there was finally room for everyone at the table.</p>
+          </div>
+        </div>
+        <div class="fw-ba-card">
+          <div class="fw-ba-photos fw-ba-photos--landscape">
+            <div class="fw-ba-photo">
+              <img src="https://images.squarespace-cdn.com/content/v1/5e705e5f2b78ff0611cb81ea/1611956361284-C9VHBOHHZHYWGWR4GCOZ/IMG_5561.JPG?format=1500w" alt="Gazebo framing under construction beside pool">
+              <span class="fw-ba-tag">Before</span>
+            </div>
+            <div class="fw-ba-photo">
+              <img src="https://images.squarespace-cdn.com/content/v1/5e705e5f2b78ff0611cb81ea/1611956705185-2V8ARREY7TW4LPZX0QZG/IMG_5656.JPG?format=1000w" alt="Finished poolside gazebo with shingled roof">
+              <span class="fw-ba-tag fw-ba-tag--after">After</span>
+            </div>
+          </div>
+          <div class="fw-ba-body">
+            <h3>Gazebo by the Pool</h3>
+            <p>She had a pool but nowhere to sit in the shade near it. Every seat was either in full sun or backed right against the house, so there was no good spot to sit with the grandkids on pool days. We framed it in pressure-treated wood to protect her budget, then finished the decking and rails in redwood. Now the family gathers there in the shade, pool in view, watching the grandkids swim.</p>
+          </div>
+        </div>
+        <div class="fw-ba-card">
+          <div class="fw-ba-photos fw-ba-photos--landscape">
+            <div class="fw-ba-photo">
+              <img src="https://i.postimg.cc/ZR9jqvy8/IMG-2740Big-Deck-Before.jpg" alt="Deck before repair, failing interior tile installed over the surface">
+              <span class="fw-ba-tag">Before</span>
+            </div>
+            <div class="fw-ba-photo">
+              <img src="https://i.postimg.cc/SK1DqfjW/IMG-0625-Big-Deck-After.jpg" alt="Finished redwood deck with cable railing after full rebuild">
+              <span class="fw-ba-tag fw-ba-tag--after">After</span>
+            </div>
+          </div>
+          <div class="fw-ba-body">
+            <h3>The Deck That Had to Come Down</h3>
+            <p>A regular client called about deck repairs. On site, we found the real problem: the last contractor had tiled over it with an indoor product that was already breaking apart, and underneath, the framing wasn't strong enough to hold people safely over time. We told her the truth, tore it out, and rebuilt the frame from scratch, pressure-treated to protect the budget, redwood for the decking and rails, cable railing instead of balusters so she'd keep her view. She couldn't wait to get the grill and umbrella out.</p>
+          </div>
+        </div>
+        <!-- TODO: COREY - add more projects here as photos come in.
+             Copy one .fw-ba-card block above and update the images,
+             alt text, title, and story. The grid reflows automatically. -->
+      </div>
+    </div>
+  </section>
+  <!-- ================= FINAL CTA ================= -->
+  <section class="fw-section fw-cta">
+    <div class="fw-wrap">
+      <h2>Tell us what you're picturing.</h2>
+      <p>We'll come walk the space with you before we talk numbers. It gives you a chance to see how we think about a job, and it costs you nothing but the conversation.</p>
+      <a class="fw-btn fw-btn-primary" href="tel:+17073379376">Call (707) 337-9376</a>
+      <p class="fw-hero-text-link">Prefer to text? <a href="sms:+17073379376">Text us</a> at (707) 337-9376.</p>
+    </div>
+  </section>
+  <!-- ================= FOOTER ================= -->
+  <footer class="fw-footer">
+    <div class="fw-wrap">
+      <img class="fw-footer-logo-img" src="https://i.postimg.cc/G3yVnHPZ/Finewright-logo-top-with-text-dark-background.png" alt="Finewright Builders — Custom Carpentry & Outdoor Living">
+      <p>Sonoma County, California</p>
+      <p><a href="tel:+17073379376">(707) 337-9376</a> · <a href="sms:+17073379376">Text Us</a></p>
+      <p class="fw-footer-license">Finewright Builders · CSLB License #1155587</p>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
