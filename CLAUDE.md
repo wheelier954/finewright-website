@@ -1,6 +1,6 @@
 # Finewright Builders Website (finewrightbuilders.com)
 
-Plain HTML site hosted on Netlify (project "finewright"). **Every push to `main` on GitHub goes live automatically**, so preview before pushing.
+Plain HTML site hosted on Netlify (project "finewright"). **Every push to `main` on GitHub goes live automatically** (a Netlify deploy takes about a minute), so preview before pushing.
 
 ## Who works here
 Corey Bassett (owner) and Sergia (GitHub: Kohoku26), who helps with the website and marketing.
@@ -30,6 +30,9 @@ Both of you work straight on `main` and Claude does the git steps, so nobody has
 - **If the user stops without shipping:** their edits exist only on this Mac. Offer to ship before they close.
 - **Conflicts or anything confusing:** stop and explain it simply. Never force-push, never reset, never delete the other person's work.
 - **To undo a mistake:** use `git revert` (history is kept) and then ship it.
+
+## Netlify deploy approvals
+Corey owns the Netlify team; Sergia pushes as a GitHub collaborator without a Netlify login. Netlify can hold her pushes as **Pending Review** (Netlify → finewright → Deploys) until Corey approves them with **Approve and add as a Git contributor**, or until auto-approval is on (Project configuration → Configuration tab). If a push from Sergia doesn't go live within a few minutes, check Deploys before assuming it failed. Corey's own pushes are not held. Passwords and logins stay out of this repo.
 
 ## Workflow
 1. Make the change.
