@@ -18,7 +18,7 @@ Styles are inline in each page (`.fw-page` CSS variables: navy #24333F, white #F
 ## Rules
 - **Meta Pixel is added by Netlify snippet injection** (Project configuration → Post processing). Do not paste pixel code into pages, or visits get counted twice.
 - Load the `finewright-website`, `brand-marketing-kit`, and `finewright-brand-visuals` skills before writing copy or design.
-- Name is **Finewright Builders** only, with CSLB #1155587 in the footer on every page. Never use the old names (Craftsman Builders, Wine Country Handyman, Sonoma County Craftsmen).
+- Name is **Finewright Builders** only, with CSLB #1162103 in the footer on every page. Never use the old names (Craftsman Builders, Wine Country Handyman, Sonoma County Craftsmen).
 - No prices, hourly rates, or painting services on the site. Never invent testimonials.
 - **Contact form:** keep `data-netlify='true'` and the hidden `form-name` input, or submissions stop arriving.
 - Images: prefer saving photos in `site/images/` with descriptive names (`redwood-deck-windsor-ca.jpg`) and good alt text. Several images are still hotlinked from postimg.cc and an old Squarespace account; migrate them here when you touch those pages.
