@@ -23,6 +23,14 @@ Styles are inline in each page (`.fw-page` CSS variables: navy #24333F, white #F
 - **Contact form:** keep `data-netlify='true'` and the hidden `form-name` input, or submissions stop arriving.
 - Images: prefer saving photos in `site/images/` with descriptive names (`redwood-deck-windsor-ca.jpg`) and good alt text. Several images are still hotlinked from postimg.cc and an old Squarespace account; migrate them here when you touch those pages.
 
+## Staying in sync (Corey + Sergia)
+Both of you work straight on `main` and Claude does the git steps, so nobody has to remember them.
+- **Start of every session:** a hook runs `git pull` automatically. If it ever fails, run `git pull` yourself before editing anything, and tell the user in plain words what happened.
+- **When the user says "ship it":** preview the change, `git pull`, commit with a plain-English message, `git push`, then confirm the live site updated. Remind them the push goes live.
+- **If the user stops without shipping:** their edits exist only on this Mac. Offer to ship before they close.
+- **Conflicts or anything confusing:** stop and explain it simply. Never force-push, never reset, never delete the other person's work.
+- **To undo a mistake:** use `git revert` (history is kept) and then ship it.
+
 ## Workflow
 1. Make the change.
 2. Preview locally (`cd site && python3 -m http.server 8000`, then open localhost:8000).
