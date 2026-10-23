@@ -348,6 +348,46 @@
   @media (max-width: 640px) {
     .fw-nav .fw-wrap { justify-content: center; }
   }
+  /* ---------- Handyman card (bottom corner of the hero) ---------- */
+  .fw-handy-card {
+    background: var(--fw-white);
+    border-top: 3px solid var(--fw-copper);
+    box-shadow: 0 14px 34px rgba(26,37,46,0.35);
+    padding: 20px 22px 18px 22px;
+    text-align: left;
+    width: 300px;
+    max-width: 100%;
+    margin: 40px auto 0 auto;
+  }
+  .fw-hero .fw-handy-card p { margin: 0; max-width: none; text-align: left; }
+  .fw-hero .fw-handy-ask { font-family: 'Lora', serif; font-style: italic; font-size: 16px; color: var(--fw-copper); }
+  .fw-hero .fw-handy-title {
+    font-family: 'Lora', serif; font-weight: 600; font-size: 34px; line-height: 1;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--fw-navy);
+    margin: 2px 0 6px 0 !important;
+  }
+  .fw-hero .fw-handy-jobs { font-size: 13.5px; line-height: 1.45; color: rgba(51,49,44,0.85); margin-bottom: 14px !important; }
+  .fw-handy-actions { display: flex; gap: 8px; }
+  .fw-handy-actions .fw-btn { flex: 1; text-align: center; padding: 10px 6px; font-size: 12.5px; }
+  .fw-handy-actions .fw-btn-primary { flex: 1.5; }
+  @media (min-width: 1240px) {
+    .fw-handy-card { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); margin: 0; }
+  }
+  /* ---------- Phone tightening: brand first, handyman card visible on first screen ---------- */
+  @media (max-width: 640px) {
+    .fw-nav { padding: 8px 0 12px 0; }
+    .fw-nav .fw-wrap { gap: 6px; }
+    .fw-logo-img { height: 58px; }
+    .fw-nav-links { gap: 12px; justify-content: center; flex-wrap: nowrap; }
+    .fw-nav-links a { font-size: 11px; letter-spacing: 0.04em; }
+    .fw-nav-links .fw-btn { display: none; } /* hero already has the big Call button */
+    .fw-hero { padding: 36px 0 40px 0; }
+    .fw-hero-rule { margin-bottom: 18px; }
+    .fw-hero p { margin-bottom: 1.4em; font-size: 15.5px; line-height: 1.55; }
+    .fw-hero-cta { gap: 10px; }
+    .fw-hero-cta .fw-btn { padding: 13px 26px; }
+    .fw-handy-card { margin-top: 20px; }
+  }
 </style></head>
 <body>
 <div class="fw-page">
@@ -381,6 +421,17 @@
         </div>
         <a class="fw-btn fw-btn-outline-light" href="/portfolio">View Our Work</a>
       </div>
+      <!-- Handyman card: Facebook ad landing spot, kept small so the brand stays decks/carpentry -->
+      <aside class="fw-handy-card" id="handyman" aria-label="Handyman services">
+        <p class="fw-handy-ask">Need a hand around the house?</p>
+        <p class="fw-handy-title">Handyman</p>
+        <p class="fw-handy-jobs">Repairs, fence &amp; deck fixes, installs, honey-do lists, and rental turnovers.</p>
+        <div class="fw-handy-actions">
+          <a class="fw-btn fw-btn-primary" href="tel:+17073379376">Call</a>
+          <a class="fw-btn fw-btn-outline" href="sms:+17073379376">Text</a>
+          <a class="fw-btn fw-btn-outline" href="/contact/?service=handyman#fw-form">Email</a>
+        </div>
+      </aside>
     </div>
   </header>
   <!-- ================= TRUST STRIP ================= -->

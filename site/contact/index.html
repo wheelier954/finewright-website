@@ -259,6 +259,7 @@
             <option value="Doors & Windows">Doors &amp; Windows</option>
             <option value="Cabinet Refacing">Cabinet Refacing</option>
             <option value="Fence & Gate Repair">Fence &amp; Gate Repair</option>
+            <option value="Handyman Services">Handyman Services</option>
             <option value="Other">Other</option>
           </select>
         </div>
@@ -301,5 +302,11 @@
     </div>
   </footer>
 </div>
+<script>
+  // Preselect "Handyman Services" when arriving from the homepage handyman banner (?service=handyman)
+  if (new URLSearchParams(location.search).get('service') === 'handyman') {
+    document.getElementById('fw-service').value = 'Handyman Services';
+  }
+</script>
 </body>
 </html>
