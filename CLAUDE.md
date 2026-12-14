@@ -32,7 +32,7 @@ Both of you work straight on `main` and Claude does the git steps, so nobody has
 - **To undo a mistake:** use `git revert` (history is kept) and then ship it.
 
 ## Netlify deploy approvals
-Corey owns the Netlify team; Sergia pushes as a GitHub collaborator without a Netlify login. Netlify can hold her pushes as **Pending Review** (Netlify → finewright → Deploys) until Corey approves them with **Approve and add as a Git contributor**, or until auto-approval is on (Project configuration → Configuration tab). If a push from Sergia doesn't go live within a few minutes, check Deploys before assuming it failed. Corey's own pushes are not held. Passwords and logins stay out of this repo.
+Corey owns the GitHub repo and the Netlify team; Sergia pushes as a GitHub collaborator (kohoku26) and is NOT a member of his Netlify team. **The repo is public on purpose (since Dec 2026) and Corey's Netlify is on the Free plan.** Netlify only charges for outside contributors on *private* repos (that's what cost Corey about $20/month Oct to Dec 2026). On a public repo her pushes deploy free with no approval (tested Dec 14, 2026: live in under 30 seconds). **Never make this repo private again, and never commit passwords, keys or private info**, because anyone can read the code. If a push ever doesn't go live within a few minutes, Corey checks Netlify → finewright → Deploys for a held deploy. Passwords and logins stay out of this repo.
 
 ## Workflow
 1. Make the change.
