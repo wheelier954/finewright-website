@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Opened from Corey's lead sheet. The phone number sits after the # in the link, so it never reaches the server.
+     The next line blocks everything that isn't part of this page, including the Meta Pixel that Netlify injects,
+     so a customer's number can't leak to anyone. If you edit the script, its sha256 code has to be updated too. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3cgQC3rjsq/EeFAgtn4bnUHOLvWGz1md0BQEOIzdr/c='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<script>
+(function(){
+  var raw=location.hash.slice(1)||(history.state&&history.state.n)||'';
+  var d=raw.replace(/[^0-9]/g,'');
+  if(d.length===11&&d.charAt(0)==='1')d=d.slice(1);
+  if(location.hash)history.replaceState({n:d},'',location.pathname);
+  function show(){
+    if(d.length!==10)return;
+    var nice='('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6);
+    document.getElementById('num').textContent=nice;
+    document.getElementById('call').href='tel:+1'+d;
+    document.getElementById('text').href='sms:+1'+d;
+    document.getElementById('ok').hidden=false;
+    document.getElementById('none').hidden=true;
+  }
+  document.addEventListener('DOMContentLoaded',show);
+  window.addEventListener('hashchange',function(){location.reload();});
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Call or text | Finewright Builders</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#FAF8F4;color:#33312C;font:400 18px/1.5 Mulish,sans-serif}
+main{flex:1;width:100%;max-width:440px;margin:0 auto;padding:40px 24px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+h1{margin:0 0 28px;font:600 clamp(30px,10vw,40px)/1.2 Lora,serif;color:#24333F;white-space:nowrap}
+a.b{display:block;margin:0 0 16px;padding:18px;border:2px solid #24333F;border-radius:6px;font-weight:700;font-size:20px;text-decoration:none;color:#24333F}
+a.call{background:#B5651D;border-color:#B5651D;color:#FAF8F4}
+a:focus-visible{outline:3px solid #24333F;outline-offset:3px}
+footer{padding:20px 24px;border-top:1px solid #B5651D;text-align:center;font-size:16px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div id="ok" hidden>
+<h1 id="num"></h1>
+<a class="b call" id="call">Call</a>
+<a class="b" id="text">Text</a>
+</div>
+<div id="none">
+<h1>No number</h1>
+<p>Go back to the lead sheet and tap the phone number again.</p>
+</div>
+</main>
+<footer>Finewright Builders &middot; CSLB #1162103</footer>
+</body>
+</html>

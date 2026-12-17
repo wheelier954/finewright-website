@@ -13,6 +13,7 @@ Corey Bassett (owner) and Sergia (GitHub: Kohoku26), who helps with the website 
 | Portfolio | `site/portfolio/index.html` |
 | Contact / estimate form | `site/contact/index.html` |
 | Privacy policy | `site/privacy/index.html` (linked in every footer; update it and its effective date if the site starts collecting anything new) |
+| Call or text (opened from Corey's lead sheet, not linked or listed anywhere) | `site/call/index.html`. Blocks the Meta Pixel on purpose so customers' numbers stay private; if its script changes, update the sha256 code in the page |
 
 Styles are inline in each page (`.fw-page` CSS variables: navy #24333F, white #FAF8F4, copper #B5651D, charcoal #33312C; fonts Lora + Mulish).
 
