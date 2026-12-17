@@ -12,6 +12,7 @@ Corey Bassett (owner) and Sergia (GitHub: Kohoku26), who helps with the website 
 | About | `site/about/index.html` |
 | Portfolio | `site/portfolio/index.html` |
 | Contact / estimate form | `site/contact/index.html` |
+| Privacy policy | `site/privacy/index.html` (linked in every footer; update it and its effective date if the site starts collecting anything new) |
 
 Styles are inline in each page (`.fw-page` CSS variables: navy #24333F, white #FAF8F4, copper #B5651D, charcoal #33312C; fonts Lora + Mulish).
 
